@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  @apply bg-bg text-ink font-sans antialiased;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  @apply font-display text-ink;
+}
+
+/* Tabular / ledger figures — every currency amount in the app uses this */
+.figure {
+  @apply font-mono tabular-nums;
+}
+
+::selection {
+  background: #E8EBF3;
+}
+
+:focus-visible {
+  outline: 2px solid #1B2A4A;
+  outline-offset: 2px;
+}
+
+/* Scrollbar (light, unobtrusive) */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #D7DCE6; border-radius: 999px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+.card {
+  @apply bg-surface border border-line rounded-lg shadow-card;
+}
+
+.status-rule {
+  border-left-width: 3px;
+}
+
+.btn {
+  @apply inline-flex items-center justify-center gap-2 rounded font-medium text-sm px-4 py-2.5 transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+}
+.btn-primary {
+  @apply btn bg-brand text-white hover:bg-brand-soft;
+}
+.btn-secondary {
+  @apply btn bg-white border border-line text-ink hover:bg-bg;
+}
+.btn-ghost {
+  @apply btn text-ink-muted hover:bg-bg hover:text-ink;
+}
+.btn-danger {
+  @apply btn bg-critical text-white hover:opacity-90;
+}
+
+.input {
+  @apply w-full rounded border border-line bg-white px-3 py-2.5 text-sm text-ink placeholder:text-ink-faint focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/10 transition;
+}
+
+.label {
+  @apply block text-xs font-medium text-ink-muted mb-1.5;
+}
+
+.field-error {
+  @apply text-xs text-critical mt-1.5;
+}
+
+.badge {
+  @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium;
+}
